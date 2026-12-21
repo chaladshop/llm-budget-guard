@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.llm-budget-guard/
+*.db

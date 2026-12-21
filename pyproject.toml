@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-budget-guard"
+version = "0.1.0"
+description = "Local-first LLM cost guard + Agent Skill for AI agents: token/USD estimates, free-tier endpoint health checks, SQLite spend ledger, hard daily budget cap (fail-closed), stdio MCP server. Zero dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["llm", "cost", "budget", "tokens", "mcp", "agent-skill", "openai-compatible", "free-tier"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.scripts]
+llm-budget-guard = "llm_budget_guard:main"
+
+[project.urls]
+Homepage = "https://github.com/chaladshop/llm-budget-guard"
+Repository = "https://github.com/chaladshop/llm-budget-guard"
+
+[tool.setuptools]
+py-modules = ["llm_budget_guard"]

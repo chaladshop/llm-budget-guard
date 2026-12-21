@@ -1,0 +1,15 @@
+{
+  "name": "llm-budget-guard",
+  "version": "0.1.0",
+  "description": "Local-first LLM cost guard for AI agents: token/USD cost estimates across major models plus free tiers, OpenAI-compatible endpoint health checks, a local SQLite spend ledger, and a hard daily budget cap that fails closed. Zero dependencies, no telemetry.",
+  "contextFileName": "skills/llm-budget-guard/SKILL.md",
+  "mcpServers": {
+    "llm-budget-guard": {
+      "command": "python3",
+      "args": [
+        "llm_budget_guard.py",
+        "mcp"
+      ]
+    }
+  }
+}

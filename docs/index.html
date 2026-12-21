@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>llm-budget-guard — Local-First LLM Cost Guard &amp; Budget Cap MCP for AI Agents</title>
+  <meta name="description" content="Zero-dependency MIT Python CLI, Agent Skill, and stdio MCP server that estimates LLM token costs, tests free-tier endpoints, and enforces fail-closed daily USD budget caps for AI agents.">
+  <style>
+    :root { --bg:#0b0e14; --card:#131924; --border:#232d40; --text:#eef2ff; --muted:#9aa7bd; --accent:#22c55e; --blue:#4f8cff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:48px 20px 80px; }
+    .badge { display:inline-block; background:#052e16; color:#86efac; border:1px solid #166534; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:600; }
+    h1 { font-size:clamp(2rem,5vw,3.1rem); line-height:1.12; margin:16px 0 14px; letter-spacing:-0.02em; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:740px; }
+    .cmd { background:#06080d; border:1px solid var(--border); border-radius:10px; padding:14px 18px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:#86efac; overflow-x:auto; margin:24px 0; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 36px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--blue); color:#fff; }
+    .btn-green { background:var(--accent); color:#052e16; }
+    .btn-ghost { border:1px solid var(--border); color:var(--text); background:var(--card); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:28px 0 48px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:1.05rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.95rem; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px; }
+    .plan { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; }
+    .plan.featured { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .price { font-size:2.1rem; font-weight:800; margin:8px 0 4px; }
+    .sub { color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+    ul { padding-left:18px; margin:0 0 22px; color:#d5ddf0; font-size:0.95rem; }
+    li { margin-bottom:8px; }
+    .plan .btn { margin-top:auto; text-align:center; }
+    footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    a { color:#93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">MIT Open Source &middot; Zero Dependencies &middot; CLI + Skill + MCP</span>
+    <h1>Stop AI agents from burning your API budget.</h1>
+    <p class="lead">
+      A zero-dependency Python CLI, Agent Skill, and stdio MCP server that puts a local SQLite meter and fail-closed circuit breaker in front of every LLM call — plus instant cost estimates across paid &amp; $0 free-tier models.
+    </p>
+    <div class="cmd">npx skills add chaladshop/llm-budget-guard &nbsp;&nbsp;# or: pip install git+https://github.com/chaladshop/llm-budget-guard.git</div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/chaladshop/llm-budget-guard">Star on GitHub</a>
+      <a class="btn btn-ghost" href="#pricing">View Pricing</a>
+      <a class="btn btn-ghost" href="https://chaladshop.github.io/reelpack/">Also: reelpack</a>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>estimate</h3><p>Compare token &amp; USD cost across 17 models cheapest-first — including $0 free-tier and local Ollama options.</p></div>
+      <div class="card"><h3>check-endpoint</h3><p>Verify latency, HTTP status, and model IDs on any OpenAI-compatible URL without exposing API keys.</p></div>
+      <div class="card"><h3>guard (fail-closed)</h3><p>Track spend in local SQLite and exit code 2 before any call breaches your daily USD cap.</p></div>
+      <div class="card"><h3>report + mcp</h3><p>Export daily/model Markdown or JSON spend ledgers and expose all 4 tools via stdio MCP.</p></div>
+    </div>
+
+    <section id="pricing" style="margin-top:48px;">
+      <h2>Simple, open-core pricing</h2>
+      <p class="lead">The full CLI, Skill, and MCP server are MIT-licensed and $0 forever. Upgrade when you want turnkey router templates and multi-agent bundles.</p>
+      <div class="pricing">
+        <div class="plan">
+          <h3>Free Self-Hosted</h3>
+          <div class="price">$0</div>
+          <div class="sub">MIT License &middot; Forever</div>
+          <ul>
+            <li>Full CLI: estimate, check-endpoint, guard, report</li>
+            <li>Built-in stdio MCP server</li>
+            <li>Claude Code, Cursor, Hermes, Gemini, Grok &amp; OpenClaw skill</li>
+            <li>Python stdlib only &middot; zero telemetry</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/chaladshop/llm-budget-guard">Install from GitHub</a>
+        </div>
+        <div class="plan">
+          <h3>Pro Router Pack</h3>
+          <div class="price">$19</div>
+          <div class="sub">One-time &middot; Lifetime updates</div>
+          <ul>
+            <li>Everything in Free Self-Hosted</li>
+            <li>Multi-provider Free-Tier failover router templates</li>
+            <li>CI budget-gate GitHub Actions + Telegram/Slack alerts</li>
+            <li>Priority GitHub issue support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://buy.stripe.com/8x27sKarj3TG3Qe0hWcjS03" target="_blank" rel="noopener">Buy Pro Pack — $19</a>
+        </div>
+        <div class="plan featured">
+          <h3>All-Access Suite Bundle</h3>
+          <div class="price">$39</div>
+          <div class="sub">Best Value &middot; One-time &middot; All Chaladshop Pro Packs</div>
+          <ul>
+            <li>llm-budget-guard Pro Router Pack ($19 value)</li>
+            <li>reelpack Pro Creator Pack ($19 value)</li>
+            <li>All future Chaladshop Agent Pro Packs included</li>
+            <li>Lifetime updates &amp; priority support</li>
+          </ul>
+          <a class="btn btn-green" href="https://buy.stripe.com/4gM7sK0QJ4XKbiG2q4cjS02" target="_blank" rel="noopener">Get All-Access Bundle — $39</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>llm-budget-guard &middot; MIT License &middot; Part of the Chaladshop AI Agent Suite</span>
+      <span><a href="https://github.com/chaladshop/llm-budget-guard">GitHub</a> &middot; <a href="https://chaladshop.github.io/reelpack/">reelpack</a></span>
+    </footer>
+  </div>
+</body>
+</html>

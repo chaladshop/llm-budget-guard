@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "llm-budget-guard": {
+      "command": "python3",
+      "args": [
+        "llm_budget_guard.py",
+        "mcp"
+      ],
+      "env": {}
+    }
+  }
+}
