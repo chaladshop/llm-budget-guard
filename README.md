@@ -9,6 +9,10 @@ Agents burn money quietly: a loop, a retry storm, one oversized context.
 one zero-dependency Python file, a local SQLite ledger, no telemetry, no
 uploads, no API keys stored.
 
+![llm-budget-guard 30-second live demo](https://www.chaladshop.store/demos/media/demo-llm-budget-guard.gif)
+
+[Watch 30s HD Demo (MP4 with Audio)](https://www.chaladshop.store/demos/media/demo-llm-budget-guard.mp4) · [Pro Router Pack ($19 one-time)](https://buy.stripe.com/8x27sKarj3TG3Qe0hWcjS03) · [Storefront](https://www.chaladshop.store)
+
 <!-- LIVE-MCP-START -->
 ## Try Live MCP (Zero Install)
 
